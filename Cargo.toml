@@ -71,7 +71,7 @@ getrandom = "0.4"
 rusqlite = { version = "0.41", features = ["bundled"] }
 
 # Async & Runtime (aligned with reference_vision/Cargo.toml)
-tokio = { version = "1.44", features = ["rt-multi-thread", "macros", "sync", "time", "io-std", "net", "signal", "process", "fs"] }
+tokio = { version = "1.44", features = ["rt-multi-thread", "macros", "sync", "time", "io-std", "io-util", "net", "signal", "process", "fs"] }
 async-trait = "0.1"
 tokio-stream = "0.1"
 

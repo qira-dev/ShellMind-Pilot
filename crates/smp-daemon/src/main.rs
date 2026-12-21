@@ -10,19 +10,20 @@ use std::sync::Arc;
 
 use smp_db::{NewAuditEvent, PilotDb, SingleInstanceLock, SmpPaths};
 use smp_policy::redact_secrets;
-use smp_proto::{
-    Envelope, FrameKind, IPC_IO_TIMEOUT, IpcErrorCode, PROTOCOL_VERSION, SessionToken, read_frame,
-    write_frame,
-};
+use smp_proto::{Envelope, FrameKind, IpcErrorCode, PROTOCOL_VERSION, SessionToken};
+#[cfg(unix)]
+use smp_proto::{IPC_IO_TIMEOUT, read_frame, write_frame};
 
 /// Shared daemon state handed to IPC connection handlers.
 #[derive(Debug)]
+#[cfg_attr(not(unix), allow(dead_code))]
 struct DaemonState {
     db: PilotDb,
     token: SessionToken,
 }
 
 /// Processes a single authenticated or handshake IPC envelope.
+#[cfg_attr(not(unix), allow(dead_code))]
 fn handle_envelope(
     state: &DaemonState,
     env: &Envelope,
@@ -105,6 +106,7 @@ fn handle_envelope(
     }
 }
 
+#[cfg_attr(not(unix), allow(dead_code))]
 fn handle_request(state: &DaemonState, env: &Envelope) -> (Envelope, bool) {
     let op = env.payload.get("op").and_then(serde_json::Value::as_str);
     match op {
