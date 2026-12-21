@@ -2077,6 +2077,11 @@ version = "0.1.0"
 [[package]]
 name = "smp-kill"
 version = "0.1.0"
+dependencies = [
+ "parking_lot",
+ "serde",
+ "thiserror",
+]
 
 [[package]]
 name = "smp-overlay"
