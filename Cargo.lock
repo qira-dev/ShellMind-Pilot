@@ -2083,6 +2083,16 @@ dependencies = [
 [[package]]
 name = "smp-kernel"
 version = "0.1.0"
+dependencies = [
+ "parking_lot",
+ "serde",
+ "serde_json",
+ "sha2",
+ "shellmind-core",
+ "smp-kill",
+ "smp-policy",
+ "thiserror",
+]
 
 [[package]]
 name = "smp-kill"
