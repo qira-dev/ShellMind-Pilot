@@ -6,7 +6,10 @@ rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
-description = "Event-driven native iced UI (wgpu + tiny-skia fallback) for control panel and audit replay"
+description = "Event-driven native UI state machine, confirm-dialog debounce, and fallback renderer selector"
 
 [lints]
 workspace = true
+
+[dependencies]
+serde.workspace = true

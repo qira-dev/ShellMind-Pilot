@@ -6,7 +6,11 @@ rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
-description = "Separate-process OS-native click-through HUD and target highlight overlay adapters"
+description = "Separate-process OS-native click-through overlay for ShellMind Pilot"
 
 [lints]
 workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
