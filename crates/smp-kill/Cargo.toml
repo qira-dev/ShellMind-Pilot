@@ -1,0 +1,12 @@
+[package]
+name = "smp-kill"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Dedicated high-priority OS-native Escx2 kill-switch and emergency abort signal"
+
+[lints]
+workspace = true

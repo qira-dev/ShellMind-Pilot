@@ -1,0 +1,147 @@
+[workspace]
+resolver = "3"
+members = [
+    # Immutable vendored ShellMind-Vision v4.0.0 crates (in-process, zero MCP overhead)
+    "crates/shellmind-core",
+    "crates/shellmind-platform",
+    "crates/shellmind-platform-linux",
+    "crates/shellmind-platform-windows",
+    "crates/shellmind-platform-macos",
+    "crates/shellmind-vision",
+    # ShellMind Pilot (smp) crates
+    "crates/smp-proto",
+    "crates/smp-db",
+    "crates/smp-policy",
+    "crates/smp-kill",
+    "crates/smp-grammar",
+    "crates/smp-brain",
+    "crates/smp-kernel",
+    "crates/smp-voice",
+    "crates/smp-overlay",
+    "crates/smp-ui",
+    "crates/smp-daemon",
+    "crates/smp-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "MIT"
+authors = ["ShellMind Contributors"]
+repository = "https://github.com/qira-dev/ShellMind-Pilot"
+documentation = "https://github.com/qira-dev/ShellMind-Pilot/tree/main/docs"
+keywords = ["desktop-agent", "automation", "accessibility", "computer-vision", "pure-rust"]
+categories = ["computer-vision", "accessibility", "command-line-utilities", "gui"]
+
+[workspace.lints.rust]
+unsafe_code = "warn"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+struct_excessive_bools = "allow"
+too_many_lines = "allow"
+doc_markdown = "allow"
+return_self_not_must_use = "allow"
+
+[workspace.dependencies]
+# Vendored ShellMind-Vision crates (in-process)
+shellmind-core = { version = "0.1.0", path = "crates/shellmind-core" }
+shellmind-platform = { version = "0.1.0", path = "crates/shellmind-platform" }
+
+# ShellMind Pilot internal crates
+smp-proto = { version = "0.1.0", path = "crates/smp-proto" }
+
+# Async & Runtime (aligned with reference_vision/Cargo.toml)
+tokio = { version = "1.44", features = ["rt-multi-thread", "macros", "sync", "time", "io-std", "net", "signal", "process", "fs"] }
+async-trait = "0.1"
+tokio-stream = "0.1"
+
+# HTTP / Networking
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+
+# Serialization & Schemas
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+schemars = { version = "0.8", features = ["chrono"] }
+toml = "0.8"
+
+# Imaging, SVG, ML & Hashing
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "tiff"] }
+ndarray = "0.17"
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "load-dynamic", "api-17"] }
+roxmltree = "0.20"
+kurbo = "0.11"
+sha2 = "0.10"
+
+# Archive extraction (ONNX Runtime bootstrap)
+flate2 = { version = "1.0", default-features = false, features = ["rust_backend"] }
+tar = "0.4"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+# Security, Utilities, CLI & Logging
+thiserror = "2.0"
+uuid = { version = "1.16", features = ["v4", "serde"] }
+directories = "6.0"
+fs2 = "0.4"
+tracing = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+parking_lot = "0.12"
+
+# Linux Native Backend (100% Pure-Rust)
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+x11rb = { version = "0.13", features = ["randr", "xtest", "shm"] }
+arboard = "3.4"
+
+# Windows Native Backend
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_Storage_Xps",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_DataExchange",
+    "Win32_UI_Accessibility",
+    "Foundation",
+    "Foundation_Collections",
+    "Media_Ocr",
+    "Graphics_Imaging",
+    "Storage_Streams",
+    "Globalization",
+] }
+
+# macOS Native Backend
+core-graphics = "0.24"
+core-foundation = "0.10"
+accessibility-sys = "0.1"
+objc2 = "0.6"
+block2 = "0.6"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSData", "NSDictionary", "NSEnumerator", "NSError", "NSObject", "NSProcessInfo", "NSRange", "NSString"] }
+objc2-vision = { version = "0.3.2", default-features = false, features = ["std", "VNRecognizeTextRequest", "VNRequest", "VNRequestHandler", "VNObservation", "VNTypes", "objc2-core-foundation", "objc2-core-graphics", "objc2-image-io"] }
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["CFData", "CFCGTypes", "objc2"] }
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = ["CGColorSpace", "CGDataProvider", "CGImage", "objc2"] }
+objc2-screen-capture-kit = { version = "0.3.2", default-features = false, features = ["SCScreenshotManager", "SCShareableContent", "SCStream", "block2", "objc2-core-foundation", "objc2-core-graphics"] }
+objc2-image-io = { version = "0.3.2", default-features = false, features = ["objc2-core-graphics"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+opt-level = "s"

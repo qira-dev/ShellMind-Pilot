@@ -15,4 +15,4 @@
 - Forensic Audits (`d1.3-ultra`, `182` zero-duplicate questions): `docs/audits/`
 
 ## License
-Apache-2.0
+MIT (with vendored `shellmind-*` crates under Apache-2.0 — see `NOTICE.md`)

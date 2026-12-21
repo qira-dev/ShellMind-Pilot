@@ -1,0 +1,12 @@
+[package]
+name = "smp-voice"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Optional feature-gated voice capture, VAD, local STT, and barge-in cancellation"
+
+[lints]
+workspace = true

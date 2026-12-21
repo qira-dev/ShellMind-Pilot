@@ -1,0 +1,15 @@
+[package]
+name = "smp-daemon"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Headless non-root ShellMind Pilot daemon binary"
+
+[lints]
+workspace = true
+
+[dependencies]
+smp-proto.workspace = true

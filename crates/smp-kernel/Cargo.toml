@@ -1,0 +1,12 @@
+[package]
+name = "smp-kernel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Transactional L0-L3 Fail-Closed desktop execution kernel, clipboard guard, and playbooks"
+
+[lints]
+workspace = true

@@ -1,0 +1,12 @@
+[package]
+name = "smp-policy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Capability policy engine, multilingual confirm gates, PII redaction, and Keyring store"
+
+[lints]
+workspace = true
