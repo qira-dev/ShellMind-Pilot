@@ -12,4 +12,11 @@ description = "Headless non-root ShellMind Pilot daemon binary"
 workspace = true
 
 [dependencies]
+serde.workspace = true
+serde_json.workspace = true
+smp-db.workspace = true
+smp-grammar.workspace = true
+smp-policy.workspace = true
 smp-proto.workspace = true
+thiserror.workspace = true
+tokio.workspace = true

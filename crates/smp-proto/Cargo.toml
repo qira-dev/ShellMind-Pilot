@@ -10,3 +10,11 @@ description = "Versioned IPC framing, session capability tokens, and shared DTOs
 
 [lints]
 workspace = true
+
+[dependencies]
+getrandom.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true

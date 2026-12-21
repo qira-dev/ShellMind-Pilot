@@ -10,3 +10,7 @@ description = "Sub-millisecond zero-LLM deterministic command parser and reversi
 
 [lints]
 workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true

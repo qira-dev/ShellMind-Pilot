@@ -62,6 +62,13 @@ shellmind-platform = { version = "0.1.0", path = "crates/shellmind-platform" }
 
 # ShellMind Pilot internal crates
 smp-proto = { version = "0.1.0", path = "crates/smp-proto" }
+smp-db = { version = "0.1.0", path = "crates/smp-db" }
+smp-policy = { version = "0.1.0", path = "crates/smp-policy" }
+smp-grammar = { version = "0.1.0", path = "crates/smp-grammar" }
+
+# ShellMind Pilot M1 core dependencies
+getrandom = "0.4"
+rusqlite = { version = "0.41", features = ["bundled"] }
 
 # Async & Runtime (aligned with reference_vision/Cargo.toml)
 tokio = { version = "1.44", features = ["rt-multi-thread", "macros", "sync", "time", "io-std", "net", "signal", "process", "fs"] }
