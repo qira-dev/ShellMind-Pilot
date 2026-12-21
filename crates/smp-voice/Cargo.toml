@@ -6,7 +6,15 @@ rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
-description = "Optional feature-gated voice capture, VAD, local STT, and barge-in cancellation"
+description = "Optional feature-gated voice pipeline, lightweight RMS VAD, and barge-in wired to smp-kill"
 
 [lints]
 workspace = true
+
+[features]
+default = []
+external-stt = []
+
+[dependencies]
+serde.workspace = true
+smp-kill = { version = "0.1.0", path = "../smp-kill" }
