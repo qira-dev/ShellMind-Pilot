@@ -1,0 +1,13 @@
+/target/
+**/*.rs.bk
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.db
+*.db-wal
+*.db-shm
+*.log
+.env
+.env.*
+docs/audits/run_d13_audit*.py

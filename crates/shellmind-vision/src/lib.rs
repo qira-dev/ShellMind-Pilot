@@ -1,0 +1,36 @@
+//! Deterministic Vision, SVG Engine (`roxmltree` + `kurbo`), Script-Aware Hybrid OCR,
+//! Pure-Rust UI Contour Detector, Set-of-Mark Renderer, and Tri-Layer Fusion engine.
+
+pub mod contour;
+pub mod fusion;
+pub mod ocr;
+pub mod preprocess;
+pub mod som;
+pub mod svg;
+
+pub use contour::detect_visual_boxes;
+pub use fusion::{
+    flatten_a11y_to_elements, fuse_tri_layer, merge_ocr_elements, merge_visual_boxes,
+};
+pub use ocr::models::{
+    LanguageModelSpec, LanguageStatus, MAX_AUTO_ACTIVE_LANGUAGES, MIN_TRAINEDDATA_BYTES,
+    OCR_SCRIPT_PACKS, OcrScriptPack, OnnxRuntimeSpec, allowlisted_languages,
+    compute_auto_language_combo, ensure_languages, ensure_languages_with_state,
+    install_onnx_ppocr_models, install_onnx_runtime, install_script_pack, list_installed_languages,
+    onnx_engine_status, onnx_runtime_spec, parse_language_tokens, pinned_script_packs,
+    resolve_effective_languages, select_script_pack,
+};
+pub use ocr::tesseract::probe_tesseract_binary;
+pub use ocr::{
+    OcrOutcome, OcrRouter, OnnxEngineStatus, OnnxPpOcrEngine, TextMatch, find_text_in_blocks,
+    normalize_lang_code,
+};
+pub use preprocess::{
+    DARK_MODE_MEDIAN_LUMA_THRESHOLD, OcrPreprocessResult, SMALL_CROP_MAX_DIM,
+    SMALL_CROP_UPSCALE_FACTOR, decode_image_bytes, encode_rgba, frame_to_rgba, load_image_file,
+    preprocess_for_ocr, preprocess_for_tesseract, rec709_saturation_channel, unsharp_mask_3x3,
+};
+pub use som::{render_som_overlay, render_som_overlay_png};
+pub use svg::{
+    SvgInspection, SvgShapeItem, SvgTextItem, SvgViewBox, inspect_svg_file, inspect_svg_str,
+};

@@ -1,0 +1,39 @@
+[package]
+name = "shellmind-vision"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+documentation.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Deterministic Vision, SVG engine (roxmltree+kurbo), Script-Aware Hybrid OCR, Set-of-Mark & Tri-Layer Fusion"
+
+[lints]
+workspace = true
+
+[dependencies]
+flate2.workspace = true
+fs2.workspace = true
+image.workspace = true
+kurbo.workspace = true
+ndarray.workspace = true
+ort.workspace = true
+parking_lot.workspace = true
+reqwest.workspace = true
+roxmltree.workspace = true
+tar.workspace = true
+zip.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+shellmind-core.workspace = true
+shellmind-platform.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+chrono.workspace = true

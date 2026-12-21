@@ -1,0 +1,2366 @@
+[
+  {
+    "batch": 1,
+    "count": 30,
+    "response": {
+      "deduplicated": false,
+      "errors": [],
+      "failed_count": 0,
+      "invariance_check": {
+        "checked_all_models": true,
+        "checked_count": 1,
+        "invariant": true,
+        "models": [
+          {
+            "flips": [],
+            "invariant": true,
+            "profile_id": "liquid-d1-3-ultra"
+          }
+        ]
+      },
+      "latency_ms": 618,
+      "ledger_seq_no": 13,
+      "method": "weighted_log_odds_sqrt_family_cap",
+      "mode": "council",
+      "quorum": "FULL",
+      "skipped": [],
+      "skipped_count": 0,
+      "succeeded_count": 1,
+      "summary": {
+        "Q123": {
+          "confidence_band": "high",
+          "max_prob": 0.9338,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9338,
+          "prob_yes": 0.9338,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9338,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q124": {
+          "confidence_band": "medium",
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "probs": {
+            "isolated_cache": 0.7583,
+            "opt_in_shared": 0.2417
+          },
+          "top_choice": "isolated_cache",
+          "top_prob": 0.7583,
+          "type": "choice",
+          "verdict": "CONSENSUS",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "probs": {
+                "isolated_cache": 0.7299041222947419,
+                "opt_in_shared": 0.2700958777052581
+              },
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "top_label": "isolated_cache",
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q125": {
+          "confidence_band": "high",
+          "max_prob": 0.907,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.907,
+          "prob_yes": 0.907,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.907,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q126": {
+          "confidence_band": "medium",
+          "max_prob": 0.8499,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8499,
+          "prob_yes": 0.8499,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8499,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q127": {
+          "confidence_band": "medium",
+          "max_prob": 0.7207,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.7207,
+          "prob_yes": 0.7207,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.7207,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q128": {
+          "confidence_band": "high",
+          "max_prob": 0.8935,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8935,
+          "prob_yes": 0.8935,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8935,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q129": {
+          "confidence_band": "high",
+          "max_prob": 0.9444,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9444,
+          "prob_yes": 0.9444,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9444,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q130": {
+          "confidence_band": "medium",
+          "max_prob": 0.8409,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8409,
+          "prob_yes": 0.8409,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8409,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q131": {
+          "confidence_band": "high",
+          "max_prob": 0.9666,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9666,
+          "prob_yes": 0.9666,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9666,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q132": {
+          "confidence_band": "low",
+          "max_prob": 0.6668,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.6668,
+          "prob_yes": 0.6668,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.6668,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q133": {
+          "confidence_band": "medium",
+          "max_prob": 0.7606,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.7606,
+          "prob_yes": 0.7606,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.7606,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q134": {
+          "confidence_band": "high",
+          "max_prob": 0.8543,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8543,
+          "prob_yes": 0.8543,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8543,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q135": {
+          "confidence_band": "high",
+          "max_prob": 0.8844,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8844,
+          "prob_yes": 0.8844,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8844,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q136": {
+          "confidence_band": "medium",
+          "max_prob": 0.818,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.818,
+          "prob_yes": 0.818,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.818,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q137": {
+          "confidence_band": "high",
+          "max_prob": 0.8733,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8733,
+          "prob_yes": 0.8733,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8733,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q138": {
+          "confidence_band": "medium",
+          "max_prob": 0.8409,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8409,
+          "prob_yes": 0.8409,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8409,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q139": {
+          "confidence_band": "medium",
+          "max_prob": 0.7945,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.7945,
+          "prob_yes": 0.7945,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.7945,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q140": {
+          "confidence_band": "high",
+          "max_prob": 0.9618,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9618,
+          "prob_yes": 0.9618,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9618,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q141": {
+          "confidence_band": "medium",
+          "max_prob": 0.8469,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8469,
+          "prob_yes": 0.8469,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8469,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q142": {
+          "confidence_band": "high",
+          "max_prob": 0.9317,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9317,
+          "prob_yes": 0.9317,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9317,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q143": {
+          "confidence_band": "high",
+          "max_prob": 0.9231,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9231,
+          "prob_yes": 0.9231,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9231,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q144": {
+          "confidence_band": "high",
+          "max_prob": 0.8957,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8957,
+          "prob_yes": 0.8957,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8957,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q145": {
+          "confidence_band": "medium",
+          "max_prob": 0.8297,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8297,
+          "prob_yes": 0.8297,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8297,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q146": {
+          "confidence_band": "high",
+          "max_prob": 0.8935,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8935,
+          "prob_yes": 0.8935,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8935,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q147": {
+          "confidence_band": "high",
+          "max_prob": 0.8571,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8571,
+          "prob_yes": 0.8571,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8571,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q148": {
+          "confidence_band": "high",
+          "max_prob": 0.8796,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8796,
+          "prob_yes": 0.8796,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8796,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q149": {
+          "confidence_band": "medium",
+          "max_prob": 0.8145,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8145,
+          "prob_yes": 0.8145,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8145,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q150": {
+          "confidence_band": "medium",
+          "max_prob": 0.8297,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8297,
+          "prob_yes": 0.8297,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8297,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q151": {
+          "confidence_band": "high",
+          "max_prob": 0.9163,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9163,
+          "prob_yes": 0.9163,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9163,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q152": {
+          "confidence_band": "medium",
+          "max_prob": 0.7499,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.7499,
+          "prob_yes": 0.7499,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.7499,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        }
+      },
+      "targeted_count": 1,
+      "verdict": "CONSENSUS",
+      "votes": [
+        {
+          "answers": {
+            "Q123": {
+              "expected_score": null,
+              "prob_yes": 0.9338367579315596,
+              "probs": {
+                "no": 0.06616324206844038,
+                "yes": 0.9338367579315596
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.9338367579315596,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q124": {
+              "expected_score": null,
+              "prob_yes": null,
+              "probs": {
+                "isolated_cache": 0.7299041222947419,
+                "opt_in_shared": 0.2700958777052581
+              },
+              "qtype": "choice",
+              "raw": {
+                "choice": "isolated_cache",
+                "confidence": 0.45980824458948377,
+                "probabilities": {
+                  "isolated_cache": 0.7299041222947419,
+                  "opt_in_shared": 0.2700958777052581
+                },
+                "type": "choice"
+              },
+              "top_label": "isolated_cache"
+            },
+            "Q125": {
+              "expected_score": null,
+              "prob_yes": 0.9069766193857064,
+              "probs": {
+                "no": 0.0930233806142936,
+                "yes": 0.9069766193857064
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.9069766193857064,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q126": {
+              "expected_score": null,
+              "prob_yes": 0.8499180515240111,
+              "probs": {
+                "no": 0.15008194847598888,
+                "yes": 0.8499180515240111
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8499180515240111,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q127": {
+              "expected_score": null,
+              "prob_yes": 0.7206921815626183,
+              "probs": {
+                "no": 0.2793078184373817,
+                "yes": 0.7206921815626183
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.7206921815626183,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q128": {
+              "expected_score": null,
+              "prob_yes": 0.8934988634212365,
+              "probs": {
+                "no": 0.10650113657876348,
+                "yes": 0.8934988634212365
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8934988634212365,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q129": {
+              "expected_score": null,
+              "prob_yes": 0.9443876885101722,
+              "probs": {
+                "no": 0.055612311489827815,
+                "yes": 0.9443876885101722
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.9443876885101722,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q130": {
+              "expected_score": null,
+              "prob_yes": 0.8408545966587012,
+              "probs": {
+                "no": 0.15914540334129879,
+                "yes": 0.8408545966587012
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8408545966587012,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q131": {
+              "expected_score": null,
+              "prob_yes": 0.9665564182445922,
+              "probs": {
+                "no": 0.03344358175540785,
+                "yes": 0.9665564182445922
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.9665564182445922,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q132": {
+              "expected_score": null,
+              "prob_yes": 0.6667635943184493,
+              "probs": {
+                "no": 0.33323640568155066,
+                "yes": 0.6667635943184493
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.6667635943184493,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q133": {
+              "expected_score": null,
+              "prob_yes": 0.7606001568845183,
+              "probs": {
+                "no": 0.23939984311548168,
+                "yes": 0.7606001568845183
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.7606001568845183,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q134": {
+              "expected_score": null,
+              "prob_yes": 0.8542881220763463,
+              "probs": {
+                "no": 0.1457118779236537,
+                "yes": 0.8542881220763463
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8542881220763463,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q135": {
+              "expected_score": null,
+              "prob_yes": 0.8843731882883168,
+              "probs": {
+                "no": 0.11562681171168321,
+                "yes": 0.8843731882883168
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8843731882883168,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q136": {
+              "expected_score": null,
+              "prob_yes": 0.8179863558632687,
+              "probs": {
+                "no": 0.18201364413673127,
+                "yes": 0.8179863558632687
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8179863558632687,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q137": {
+              "expected_score": null,
+              "prob_yes": 0.8733018876673876,
+              "probs": {
+                "no": 0.1266981123326124,
+                "yes": 0.8733018876673876
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8733018876673876,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q138": {
+              "expected_score": null,
+              "prob_yes": 0.840854549451033,
+              "probs": {
+                "no": 0.159145450548967,
+                "yes": 0.840854549451033
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.840854549451033,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q139": {
+              "expected_score": null,
+              "prob_yes": 0.7945359658731415,
+              "probs": {
+                "no": 0.20546403412685854,
+                "yes": 0.7945359658731415
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.7945359658731415,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q140": {
+              "expected_score": null,
+              "prob_yes": 0.961770292641714,
+              "probs": {
+                "no": 0.038229707358286014,
+                "yes": 0.961770292641714
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.961770292641714,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q141": {
+              "expected_score": null,
+              "prob_yes": 0.846945077387729,
+              "probs": {
+                "no": 0.15305492261227105,
+                "yes": 0.846945077387729
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.846945077387729,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q142": {
+              "expected_score": null,
+              "prob_yes": 0.931661574450847,
+              "probs": {
+                "no": 0.06833842554915304,
+                "yes": 0.931661574450847
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.931661574450847,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q143": {
+              "expected_score": null,
+              "prob_yes": 0.9231077211580132,
+              "probs": {
+                "no": 0.0768922788419868,
+                "yes": 0.9231077211580132
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.9231077211580132,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q144": {
+              "expected_score": null,
+              "prob_yes": 0.8956789152485337,
+              "probs": {
+                "no": 0.10432108475146629,
+                "yes": 0.8956789152485337
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8956789152485337,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q145": {
+              "expected_score": null,
+              "prob_yes": 0.8297254062733813,
+              "probs": {
+                "no": 0.17027459372661868,
+                "yes": 0.8297254062733813
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8297254062733813,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q146": {
+              "expected_score": null,
+              "prob_yes": 0.8934988634212365,
+              "probs": {
+                "no": 0.10650113657876348,
+                "yes": 0.8934988634212365
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8934988634212365,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q147": {
+              "expected_score": null,
+              "prob_yes": 0.8571426080669308,
+              "probs": {
+                "no": 0.14285739193306923,
+                "yes": 0.8571426080669308
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8571426080669308,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q148": {
+              "expected_score": null,
+              "prob_yes": 0.879560243269102,
+              "probs": {
+                "no": 0.12043975673089802,
+                "yes": 0.879560243269102
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.879560243269102,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q149": {
+              "expected_score": null,
+              "prob_yes": 0.8145188873376464,
+              "probs": {
+                "no": 0.18548111266235356,
+                "yes": 0.8145188873376464
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8145188873376464,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q150": {
+              "expected_score": null,
+              "prob_yes": 0.8297253564329504,
+              "probs": {
+                "no": 0.17027464356704958,
+                "yes": 0.8297253564329504
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8297253564329504,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q151": {
+              "expected_score": null,
+              "prob_yes": 0.9162814258085274,
+              "probs": {
+                "no": 0.08371857419147255,
+                "yes": 0.9162814258085274
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.9162814258085274,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q152": {
+              "expected_score": null,
+              "prob_yes": 0.7499177547875975,
+              "probs": {
+                "no": 0.2500822452124025,
+                "yes": 0.7499177547875975
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.7499177547875975,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            }
+          },
+          "latency_ms": 618,
+          "model": "d1.3-ultra",
+          "model_family": "liquid-d1",
+          "profile_id": "liquid-d1-3-ultra",
+          "profile_name": "Liquid d1.3-ultra",
+          "provider": "Liquid AI",
+          "retried": false,
+          "weight": 1.15
+        }
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "batch": 2,
+    "count": 30,
+    "response": {
+      "deduplicated": false,
+      "errors": [],
+      "failed_count": 0,
+      "invariance_check": {
+        "checked_all_models": true,
+        "checked_count": 1,
+        "invariant": true,
+        "models": [
+          {
+            "flips": [],
+            "invariant": true,
+            "profile_id": "liquid-d1-3-ultra"
+          }
+        ]
+      },
+      "latency_ms": 674,
+      "ledger_seq_no": 14,
+      "method": "weighted_log_odds_sqrt_family_cap",
+      "mode": "council",
+      "quorum": "FULL",
+      "skipped": [],
+      "skipped_count": 0,
+      "succeeded_count": 1,
+      "summary": {
+        "Q153": {
+          "confidence_band": "high",
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "probs": {
+            "preempt_cancel": 0.0139,
+            "queue_fifo": 0.0109,
+            "reject_busy": 0.9752
+          },
+          "top_choice": "reject_busy",
+          "top_prob": 0.9752,
+          "type": "choice",
+          "verdict": "CONSENSUS",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "probs": {
+                "preempt_cancel": 0.02368348388243948,
+                "queue_fifo": 0.019234449317348547,
+                "reject_busy": 0.957082066800212
+              },
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "top_label": "reject_busy",
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q154": {
+          "confidence_band": "high",
+          "max_prob": 0.9406,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9406,
+          "prob_yes": 0.9406,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9406,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q155": {
+          "confidence_band": "high",
+          "max_prob": 0.8557,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8557,
+          "prob_yes": 0.8557,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8557,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q156": {
+          "confidence_band": "high",
+          "max_prob": 0.9154,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9154,
+          "prob_yes": 0.9154,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9154,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q157": {
+          "confidence_band": "medium",
+          "max_prob": 0.8377,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8377,
+          "prob_yes": 0.8377,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8377,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q158": {
+          "confidence_band": "high",
+          "max_prob": 0.8514,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8514,
+          "prob_yes": 0.8514,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8514,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q159": {
+          "confidence_band": "high",
+          "max_prob": 0.9172,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9172,
+          "prob_yes": 0.9172,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9172,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q160": {
+          "confidence_band": "medium",
+          "max_prob": 0.8362,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8362,
+          "prob_yes": 0.8362,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8362,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q161": {
+          "confidence_band": "high",
+          "max_prob": 0.9215,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9215,
+          "prob_yes": 0.9215,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9215,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q162": {
+          "confidence_band": "high",
+          "max_prob": 0.9271,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9271,
+          "prob_yes": 0.9271,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9271,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q163": {
+          "confidence_band": "high",
+          "max_prob": 0.9117,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.9117,
+          "prob_yes": 0.9117,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.9117,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q164": {
+          "confidence_band": "high",
+          "max_prob": 0.8796,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8796,
+          "prob_yes": 0.8796,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8796,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q165": {
+          "confidence_band": "low",
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "probs": {
+            "abort_on_resume": 0.4734,
+            "pause_elapsed": 0.5266
+          },
+          "top_choice": "pause_elapsed",
+          "top_prob": 0.5266,
+          "type": "choice",
+          "verdict": "CONSENSUS",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "probs": {
+                "abort_on_resume": 0.47689701642712806,
+                "pause_elapsed": 0.5231029835728719
+              },
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "top_label": "pause_elapsed",
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q166": {
+          "confidence_band": "medium",
+          "max_prob": 0.8484,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8484,
+          "prob_yes": 0.8484,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8484,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q167": {
+          "confidence_band": "medium",
+          "max_prob": 0.7184,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.7184,
+          "prob_yes": 0.7184,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.7184,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q168": {
+          "confidence_band": "high",
+          "max_prob": 0.8681,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8681,
+          "prob_yes": 0.8681,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8681,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q169": {
+          "confidence_band": "low_uncertain",
+          "max_prob": 0.5317,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.5317,
+          "prob_yes": 0.5317,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "UNCERTAIN",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.5317,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q170": {
+          "confidence_band": "low_uncertain",
+          "max_prob": 0.4711,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.4711,
+          "prob_yes": 0.4711,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "UNCERTAIN",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.4711,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q171": {
+          "confidence_band": "low_uncertain",
+          "max_prob": 0.5858,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.5858,
+          "prob_yes": 0.5858,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "UNCERTAIN",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.5858,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q172": {
+          "confidence_band": "medium",
+          "max_prob": 0.7389,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.7389,
+          "prob_yes": 0.7389,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.7389,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q173": {
+          "confidence_band": "medium",
+          "max_prob": 0.771,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.771,
+          "prob_yes": 0.771,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.771,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q174": {
+          "confidence_band": "medium",
+          "max_prob": 0.8197,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8197,
+          "prob_yes": 0.8197,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8197,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q175": {
+          "confidence_band": "low_uncertain",
+          "max_prob": 0.5661,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.5661,
+          "prob_yes": 0.5661,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "UNCERTAIN",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.5661,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q176": {
+          "confidence_band": "low_uncertain",
+          "max_prob": 0.4827,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.4827,
+          "prob_yes": 0.4827,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "UNCERTAIN",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.4827,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q177": {
+          "confidence_band": "high",
+          "max_prob": 0.8879,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8879,
+          "prob_yes": 0.8879,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8879,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q178": {
+          "confidence_band": "medium",
+          "max_prob": 0.7606,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.7606,
+          "prob_yes": 0.7606,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.7606,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q179": {
+          "confidence_band": "high",
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "probs": {
+            "delete_all_default": 0.0053,
+            "keep_by_default": 0.9947
+          },
+          "top_choice": "keep_by_default",
+          "top_prob": 0.9947,
+          "type": "choice",
+          "verdict": "CONSENSUS",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "probs": {
+                "delete_all_default": 0.01040992895638529,
+                "keep_by_default": 0.9895900710436148
+              },
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "top_label": "keep_by_default",
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q180": {
+          "confidence_band": "high",
+          "max_prob": 0.904,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.904,
+          "prob_yes": 0.904,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.904,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q181": {
+          "confidence_band": "medium",
+          "max_prob": 0.8314,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8314,
+          "prob_yes": 0.8314,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8314,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        },
+        "Q182": {
+          "confidence_band": "medium",
+          "max_prob": 0.8484,
+          "method": "weighted_log_odds_sqrt_family_cap",
+          "min_prob": 0.8484,
+          "prob_yes": 0.8484,
+          "spread": 0.0,
+          "type": "noul",
+          "verdict": "YES",
+          "votes": [
+            {
+              "effective_weight": 1.15,
+              "family_count": 1,
+              "model": "d1.3-ultra",
+              "model_family": "liquid-d1",
+              "prob_yes": 0.8484,
+              "profile_id": "liquid-d1-3-ultra",
+              "raw_weight": 1.15,
+              "weight": 1.15
+            }
+          ],
+          "votes_count": 1
+        }
+      },
+      "targeted_count": 1,
+      "verdict": "UNCERTAIN",
+      "votes": [
+        {
+          "answers": {
+            "Q153": {
+              "expected_score": null,
+              "prob_yes": null,
+              "probs": {
+                "preempt_cancel": 0.02368348388243948,
+                "queue_fifo": 0.019234449317348547,
+                "reject_busy": 0.957082066800212
+              },
+              "qtype": "choice",
+              "raw": {
+                "choice": "reject_busy",
+                "confidence": 0.935623100200318,
+                "probabilities": {
+                  "preempt_cancel": 0.02368348388243948,
+                  "queue_fifo": 0.019234449317348547,
+                  "reject_busy": 0.957082066800212
+                },
+                "type": "choice"
+              },
+              "top_label": "reject_busy"
+            },
+            "Q154": {
+              "expected_score": null,
+              "prob_yes": 0.940630706756146,
+              "probs": {
+                "no": 0.05936929324385398,
+                "yes": 0.940630706756146
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.940630706756146,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q155": {
+              "expected_score": null,
+              "prob_yes": 0.8557212340642013,
+              "probs": {
+                "no": 0.1442787659357987,
+                "yes": 0.8557212340642013
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8557212340642013,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q156": {
+              "expected_score": null,
+              "prob_yes": 0.9153904042941988,
+              "probs": {
+                "no": 0.08460959570580118,
+                "yes": 0.9153904042941988
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.9153904042941988,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q157": {
+              "expected_score": null,
+              "prob_yes": 0.837736313367815,
+              "probs": {
+                "no": 0.16226368663218504,
+                "yes": 0.837736313367815
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.837736313367815,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q158": {
+              "expected_score": null,
+              "prob_yes": 0.8513866225958848,
+              "probs": {
+                "no": 0.14861337740411518,
+                "yes": 0.8513866225958848
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8513866225958848,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q159": {
+              "expected_score": null,
+              "prob_yes": 0.917163913119584,
+              "probs": {
+                "no": 0.082836086880416,
+                "yes": 0.917163913119584
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.917163913119584,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q160": {
+              "expected_score": null,
+              "prob_yes": 0.8361588589619189,
+              "probs": {
+                "no": 0.16384114103808112,
+                "yes": 0.8361588589619189
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8361588589619189,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q161": {
+              "expected_score": null,
+              "prob_yes": 0.9214505952516318,
+              "probs": {
+                "no": 0.07854940474836825,
+                "yes": 0.9214505952516318
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.9214505952516318,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q162": {
+              "expected_score": null,
+              "prob_yes": 0.927111214103292,
+              "probs": {
+                "no": 0.072888785896708,
+                "yes": 0.927111214103292
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.927111214103292,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q163": {
+              "expected_score": null,
+              "prob_yes": 0.9117397234636518,
+              "probs": {
+                "no": 0.08826027653634816,
+                "yes": 0.9117397234636518
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.9117397234636518,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q164": {
+              "expected_score": null,
+              "prob_yes": 0.879560243269102,
+              "probs": {
+                "no": 0.12043975673089802,
+                "yes": 0.879560243269102
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.879560243269102,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q165": {
+              "expected_score": null,
+              "prob_yes": null,
+              "probs": {
+                "abort_on_resume": 0.47689701642712806,
+                "pause_elapsed": 0.5231029835728719
+              },
+              "qtype": "choice",
+              "raw": {
+                "choice": "pause_elapsed",
+                "confidence": 0.046205967145743765,
+                "probabilities": {
+                  "abort_on_resume": 0.47689701642712806,
+                  "pause_elapsed": 0.5231029835728719
+                },
+                "type": "choice"
+              },
+              "top_label": "pause_elapsed"
+            },
+            "Q166": {
+              "expected_score": null,
+              "prob_yes": 0.8484375517236786,
+              "probs": {
+                "no": 0.15156244827632137,
+                "yes": 0.8484375517236786
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8484375517236786,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q167": {
+              "expected_score": null,
+              "prob_yes": 0.7183592707528873,
+              "probs": {
+                "no": 0.2816407292471127,
+                "yes": 0.7183592707528873
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.7183592707528873,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q168": {
+              "expected_score": null,
+              "prob_yes": 0.8680968356175076,
+              "probs": {
+                "no": 0.1319031643824924,
+                "yes": 0.8680968356175076
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8680968356175076,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q169": {
+              "expected_score": null,
+              "prob_yes": 0.5317464746396084,
+              "probs": {
+                "no": 0.46825352536039155,
+                "yes": 0.5317464746396084
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.5317464746396084,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q170": {
+              "expected_score": null,
+              "prob_yes": 0.4711328303885484,
+              "probs": {
+                "no": 0.5288671696114515,
+                "yes": 0.4711328303885484
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.4711328303885484,
+                "type": "noul"
+              },
+              "top_label": "no"
+            },
+            "Q171": {
+              "expected_score": null,
+              "prob_yes": 0.5858393573165659,
+              "probs": {
+                "no": 0.4141606426834341,
+                "yes": 0.5858393573165659
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.5858393573165659,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q172": {
+              "expected_score": null,
+              "prob_yes": 0.7389223715519618,
+              "probs": {
+                "no": 0.26107762844803817,
+                "yes": 0.7389223715519618
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.7389223715519618,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q173": {
+              "expected_score": null,
+              "prob_yes": 0.7709654286125295,
+              "probs": {
+                "no": 0.22903457138747052,
+                "yes": 0.7709654286125295
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.7709654286125295,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q174": {
+              "expected_score": null,
+              "prob_yes": 0.8197010993033061,
+              "probs": {
+                "no": 0.18029890069669385,
+                "yes": 0.8197010993033061
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8197010993033061,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q175": {
+              "expected_score": null,
+              "prob_yes": 0.5660796084388472,
+              "probs": {
+                "no": 0.4339203915611528,
+                "yes": 0.5660796084388472
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.5660796084388472,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q176": {
+              "expected_score": null,
+              "prob_yes": 0.4826673631103431,
+              "probs": {
+                "no": 0.5173326368896569,
+                "yes": 0.4826673631103431
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.4826673631103431,
+                "type": "noul"
+              },
+              "top_label": "no"
+            },
+            "Q177": {
+              "expected_score": null,
+              "prob_yes": 0.8878723555771976,
+              "probs": {
+                "no": 0.11212764442280243,
+                "yes": 0.8878723555771976
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8878723555771976,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q178": {
+              "expected_score": null,
+              "prob_yes": 0.7606000926486188,
+              "probs": {
+                "no": 0.23939990735138117,
+                "yes": 0.7606000926486188
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.7606000926486188,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q179": {
+              "expected_score": null,
+              "prob_yes": null,
+              "probs": {
+                "delete_all_default": 0.01040992895638529,
+                "keep_by_default": 0.9895900710436148
+              },
+              "qtype": "choice",
+              "raw": {
+                "choice": "keep_by_default",
+                "confidence": 0.9791801420872296,
+                "probabilities": {
+                  "delete_all_default": 0.01040992895638529,
+                  "keep_by_default": 0.9895900710436148
+                },
+                "type": "choice"
+              },
+              "top_label": "keep_by_default"
+            },
+            "Q180": {
+              "expected_score": null,
+              "prob_yes": 0.9040091218929922,
+              "probs": {
+                "no": 0.0959908781070078,
+                "yes": 0.9040091218929922
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.9040091218929922,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q181": {
+              "expected_score": null,
+              "prob_yes": 0.8313523085623429,
+              "probs": {
+                "no": 0.16864769143765712,
+                "yes": 0.8313523085623429
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8313523085623429,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            },
+            "Q182": {
+              "expected_score": null,
+              "prob_yes": 0.8484375970874274,
+              "probs": {
+                "no": 0.1515624029125726,
+                "yes": 0.8484375970874274
+              },
+              "qtype": "noul",
+              "raw": {
+                "noul": 0.8484375970874274,
+                "type": "noul"
+              },
+              "top_label": "yes"
+            }
+          },
+          "latency_ms": 673,
+          "model": "d1.3-ultra",
+          "model_family": "liquid-d1",
+          "profile_id": "liquid-d1-3-ultra",
+          "profile_name": "Liquid d1.3-ultra",
+          "provider": "Liquid AI",
+          "retried": false,
+          "weight": 1.15
+        }
+      ],
+      "warnings": []
+    }
+  }
+]
