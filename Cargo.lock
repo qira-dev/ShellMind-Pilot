@@ -2033,6 +2033,16 @@ dependencies = [
 [[package]]
 name = "smp-brain"
 version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "smp-policy",
+ "thiserror",
+ "tokio",
+ "toml",
+]
 
 [[package]]
 name = "smp-daemon"

@@ -6,7 +6,17 @@ rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
-description = "Vendor-agnostic BrainProvider trait with CLI harness, BYOK, and local HTTP adapters"
+description = "Vendor-agnostic BrainProvider trait, CLI harness, BYOK HTTP, and compact A11y serializer"
 
 [lints]
 workspace = true
+
+[dependencies]
+async-trait.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+smp-policy = { version = "0.1.0", path = "../smp-policy" }
+thiserror.workspace = true
+tokio.workspace = true
+toml.workspace = true
