@@ -1,0 +1,141 @@
+name: Release ShellMind Pilot
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Tag Parity & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify Git Tag Matches Cargo.toml Version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_VER="${GITHUB_REF#refs/tags/v}"
+          CARGO_VER="$(awk -F'"' '/^version = / {print $2; exit}' Cargo.toml)"
+          if [[ "${TAG_VER}" != "${CARGO_VER}" ]]; then
+            echo "Version mismatch: tag v${TAG_VER} != Cargo.toml ${CARGO_VER}" >&2
+            exit 1
+          fi
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libdbus-1-dev libxcb1-dev libxcb-randr0-dev libxcb-xtest0-dev \
+            libxcb-shm0-dev pkg-config
+
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+
+  build:
+    name: Build (${{ matrix.target }})
+    needs: verify
+    timeout-minutes: 40
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            os: ubuntu-latest
+            artifact: shellmind-pilot-linux-x86_64.tar.gz
+            ext: ""
+          - target: aarch64-apple-darwin
+            os: macos-latest
+            artifact: shellmind-pilot-macos-arm64.tar.gz
+            ext: ""
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+            artifact: shellmind-pilot-windows-x86_64.zip
+            ext: ".exe"
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libdbus-1-dev libxcb1-dev libxcb-randr0-dev libxcb-xtest0-dev \
+            libxcb-shm0-dev pkg-config
+
+      - name: Build release binaries
+        run: cargo build --release --locked --target ${{ matrix.target }} -p smp-app -p smp-daemon
+
+      - name: Package Unix archive
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p dist/pkg
+          cp target/${{ matrix.target }}/release/smp-app dist/pkg/smp
+          cp target/${{ matrix.target }}/release/smp-daemon dist/pkg/smp-daemon
+          cp LICENSE README.md dist/pkg/
+          tar -C dist/pkg -czf dist/${{ matrix.artifact }} .
+
+      - name: Package Windows archive
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/pkg | Out-Null
+          Copy-Item target/${{ matrix.target }}/release/smp-app.exe dist/pkg/smp.exe
+          Copy-Item target/${{ matrix.target }}/release/smp-daemon.exe dist/pkg/smp-daemon.exe
+          Copy-Item LICENSE, README.md dist/pkg/
+          Compress-Archive -Path dist/pkg/* -DestinationPath dist/${{ matrix.artifact }} -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.target }}
+          path: dist/${{ matrix.artifact }}
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd artifacts
+          sha256sum *.tar.gz *.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/*.tar.gz
+            artifacts/*.zip
+            artifacts/SHA256SUMS.txt
+          generate_release_notes: true
