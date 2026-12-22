@@ -1,9 +1,10 @@
 # M7 — Release Hardening, Supply Chain & Verification Audit
 
 **Project:** ShellMind Pilot (`smp`)
+**Version:** `2.0.2`
 **Branch:** `main`
 **Baseline Commit (pre-report):** `e3c2883` (`feat(m6): feature-gated pure-Rust voice pipeline, RMS VAD, and barge-in kill-switch wiring`)
-**Date:** 2026-12-21
+**Date:** 2026-12-22
 
 ---
 
@@ -68,16 +69,17 @@ Executed against the workspace at `e3c2883`:
 
 ## 4. CI Matrix Status (`.github/workflows/ci.yml`)
 
-The repository currently runs a 5-job workflow:
+The repository runs a consolidated 5-job workflow covering **all 6 target triples**:
 1. `Format` (`ubuntu-latest`)
-2. `Linux x86_64` (`x86_64-unknown-linux-gnu`)
-3. `Windows x86_64` (`x86_64-pc-windows-msvc`)
-4. `macOS arm64` (`aarch64-apple-darwin`)
-5. `macOS x86_64 (Intel check)` (`x86_64-apple-darwin`)
+2. `Supply Chain & SBOM` (`cargo deny check` + `cargo metadata` SBOM artifact, `Q182`)
+3. `Linux x86_64 (+ aarch64 check)` (`x86_64-unknown-linux-gnu` test + `aarch64-unknown-linux-gnu` pure-Rust check)
+4. `Windows x86_64 (+ aarch64 check)` (`x86_64-pc-windows-msvc` test + `aarch64-pc-windows-msvc` check)
+5. `macOS arm64 (+ x86_64 check)` (`aarch64-apple-darwin` test + `x86_64-apple-darwin` check in one runner job to avoid duplicate macOS queue timeouts)
 
-Verified green baseline:
-- Run `50903348673` (`047638e`, M1): **5/5 jobs passed**.
-- Subsequent pushes (`5157537`–`e3c2883`) passed `Format` and `Linux x86_64` (and `Windows x86_64` on M2), with macOS runners queued by GitHub Actions capacity at audit time.
+Verified green baseline before v2.0.2 bump:
+- Run `50905775956` (`e7c9660`, M7): **5/5 jobs passed**.
+- Local `smp-app` supports `smp doctor --export-bundle <path>` with atomic write (`0600` on Unix).
+- Local `smp-policy` exposes `KeyringBackend` and `select_platform_keyring_backend()`.
 
 ---
 

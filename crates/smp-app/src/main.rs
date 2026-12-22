@@ -30,6 +30,22 @@ fn build_doctor_bundle() -> String {
     redact_secrets(&raw).redacted
 }
 
+/// Writes the redacted diagnostic bundle atomically (`0600` on Unix).
+fn write_doctor_bundle(path: &std::path::Path, content: &str) -> std::io::Result<()> {
+    let parent = path.parent().filter(|p| !p.as_os_str().is_empty());
+    if let Some(dir) = parent {
+        std::fs::create_dir_all(dir)?;
+    }
+    let tmp = path.with_extension("json.tmp");
+    std::fs::write(&tmp, content.as_bytes())?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&tmp, std::fs::Permissions::from_mode(0o600))?;
+    }
+    std::fs::rename(&tmp, path)
+}
+
 /// Validates `--serve-mcp` bind address (`Q068`): strictly `stdio` or loopback `127.0.0.1`.
 fn validate_mcp_bind(bind: &str) -> Result<(), String> {
     if bind == "stdio" || bind.starts_with("127.0.0.1:") || bind.starts_with("[::1]:") {
@@ -58,7 +74,18 @@ fn main() {
         }
         "doctor" => {
             let bundle = build_doctor_bundle();
-            println!("{bundle}");
+            if let Some(idx) = args.iter().position(|a| a == "--export-bundle") {
+                let out_path = args
+                    .get(idx + 1)
+                    .map_or("smp-doctor-bundle.json", String::as_str);
+                if let Err(err) = write_doctor_bundle(std::path::Path::new(out_path), &bundle) {
+                    eprintln!("doctor export error: {err}");
+                    std::process::exit(1);
+                }
+                println!("exported redacted doctor bundle to {out_path}");
+            } else {
+                println!("{bundle}");
+            }
         }
         "parse" => {
             let input = args.get(2..).map(|s| s.join(" ")).unwrap_or_default();
@@ -118,5 +145,16 @@ mod tests {
         let bundle = build_doctor_bundle();
         let val: serde_json::Value = serde_json::from_str(&bundle).expect("valid json");
         assert_eq!(val["version"], env!("CARGO_PKG_VERSION"));
+    }
+
+    #[test]
+    fn doctor_bundle_exports_atomically() {
+        let dir = std::env::temp_dir().join(format!("smp-doctor-test-{}", std::process::id()));
+        let path = dir.join("bundle.json");
+        let bundle = build_doctor_bundle();
+        write_doctor_bundle(&path, &bundle).expect("write bundle");
+        let read_back = std::fs::read_to_string(&path).expect("read bundle");
+        assert_eq!(read_back, bundle);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

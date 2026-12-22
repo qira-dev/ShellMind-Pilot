@@ -17,6 +17,6 @@ serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
 shellmind-core.workspace = true
-smp-kill = { version = "0.1.0", path = "../smp-kill" }
-smp-policy = { version = "0.1.0", path = "../smp-policy" }
+smp-kill = { version = "2.0.2", path = "../smp-kill" }
+smp-policy = { version = "2.0.2", path = "../smp-policy" }
 thiserror.workspace = true

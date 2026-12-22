@@ -113,6 +113,33 @@ impl SecretStore for UnavailableKeyringStore {
     }
 }
 
+/// Platform-native OS keyring backend identifier (for diagnostics & wiring).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum KeyringBackend {
+    /// Linux D-Bus Secret Service (`org.freedesktop.secrets`).
+    SecretServiceDbus,
+    /// Windows Credential Manager (`wincred`).
+    WindowsCredentialManager,
+    /// macOS Keychain Services.
+    MacOsKeychain,
+    /// No native keyring available (fail-closed).
+    Unavailable,
+}
+
+/// Selects the expected native OS keyring backend for the current target OS.
+pub const fn select_platform_keyring_backend() -> KeyringBackend {
+    if cfg!(target_os = "linux") {
+        KeyringBackend::SecretServiceDbus
+    } else if cfg!(target_os = "windows") {
+        KeyringBackend::WindowsCredentialManager
+    } else if cfg!(target_os = "macos") {
+        KeyringBackend::MacOsKeychain
+    } else {
+        KeyringBackend::Unavailable
+    }
+}
+
 /// Capability policy engine enforcing app blocklist, anti-self-click (`Q072`),
 /// multilingual confirm gates, and terminal command classification.
 #[derive(Debug, Clone)]

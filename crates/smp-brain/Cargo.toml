@@ -16,7 +16,7 @@ async-trait.workspace = true
 reqwest.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-smp-policy = { version = "0.1.0", path = "../smp-policy" }
+smp-policy = { version = "2.0.2", path = "../smp-policy" }
 thiserror.workspace = true
 tokio.workspace = true
 toml.workspace = true

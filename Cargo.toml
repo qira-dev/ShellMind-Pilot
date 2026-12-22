@@ -24,7 +24,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "2.0.2"
 edition = "2024"
 rust-version = "1.92"
 license = "MIT"
@@ -57,14 +57,14 @@ return_self_not_must_use = "allow"
 
 [workspace.dependencies]
 # Vendored ShellMind-Vision crates (in-process)
-shellmind-core = { version = "0.1.0", path = "crates/shellmind-core" }
-shellmind-platform = { version = "0.1.0", path = "crates/shellmind-platform" }
+shellmind-core = { version = "2.0.2", path = "crates/shellmind-core" }
+shellmind-platform = { version = "2.0.2", path = "crates/shellmind-platform" }
 
 # ShellMind Pilot internal crates
-smp-proto = { version = "0.1.0", path = "crates/smp-proto" }
-smp-db = { version = "0.1.0", path = "crates/smp-db" }
-smp-policy = { version = "0.1.0", path = "crates/smp-policy" }
-smp-grammar = { version = "0.1.0", path = "crates/smp-grammar" }
+smp-proto = { version = "2.0.2", path = "crates/smp-proto" }
+smp-db = { version = "2.0.2", path = "crates/smp-db" }
+smp-policy = { version = "2.0.2", path = "crates/smp-policy" }
+smp-grammar = { version = "2.0.2", path = "crates/smp-grammar" }
 
 # ShellMind Pilot M1 core dependencies
 getrandom = "0.4"

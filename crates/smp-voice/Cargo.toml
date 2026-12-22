@@ -17,4 +17,4 @@ external-stt = []
 
 [dependencies]
 serde.workspace = true
-smp-kill = { version = "0.1.0", path = "../smp-kill" }
+smp-kill = { version = "2.0.2", path = "../smp-kill" }
