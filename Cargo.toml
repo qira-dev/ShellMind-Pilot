@@ -58,7 +58,7 @@ doc_markdown = "allow"
 return_self_not_must_use = "allow"
 
 [workspace.dependencies]
-# Vendored ShellMind-Vision crates (in-process)
+# Core perception & platform crates (in-process)
 shellmind-core = { version = "2.0.2", path = "crates/shellmind-core" }
 shellmind-platform = { version = "2.0.2", path = "crates/shellmind-platform" }
 
