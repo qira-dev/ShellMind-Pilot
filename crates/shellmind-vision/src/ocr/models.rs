@@ -39,7 +39,7 @@ pub struct LanguageModelSpec {
     pub sha256: Option<String>,
 }
 
-/// Summary returned by `ensure_language` and `shellmind-vision lang`.
+/// Summary returned by `ensure_language` and `smp lang`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 pub struct LanguageStatus {
     pub default_language: String,
@@ -1846,7 +1846,7 @@ mod tests {
     #[test]
     fn gate0_language_defaults_to_eng_auto_activates_secondary_and_caps_at_three() {
         let base = std::env::temp_dir().join(format!(
-            "smv-lang-test-{}",
+            "smp-lang-test-{}",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
@@ -1951,7 +1951,7 @@ mod tests {
 
         // Selector picks the installed pack covering the primary language.
         let dir = std::env::temp_dir().join(format!(
-            "smv-pack-select-{}",
+            "smp-pack-select-{}",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
@@ -1968,7 +1968,7 @@ mod tests {
         assert_eq!(select_script_pack(&dir, &["jpn".into()]), Some(Arabic));
         assert_eq!(select_script_pack(&dir, &["ben".into()]), Some(Arabic));
         let empty_dir = std::env::temp_dir().join(format!(
-            "smv-pack-select-empty-{}",
+            "smp-pack-select-empty-{}",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()

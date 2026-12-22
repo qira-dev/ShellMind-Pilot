@@ -101,7 +101,7 @@ impl NativeOcrEngine for WinRtOcrEngine {
 
         let (tx, rx) = tokio::sync::oneshot::channel();
         std::thread::Builder::new()
-            .name("smv-winrt-ocr".into())
+            .name("smp-winrt-ocr".into())
             .spawn(move || {
                 let res = recognize_blocking(&frame_clone, &langs);
                 let _ = tx.send(res);

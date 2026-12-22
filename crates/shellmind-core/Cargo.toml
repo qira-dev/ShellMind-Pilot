@@ -9,7 +9,7 @@ repository.workspace = true
 documentation.workspace = true
 keywords.workspace = true
 categories.workspace = true
-description = "Core domain types, HiDPI coordinate algebra, @eN ref registry, UI diff, safety policy, and caching for ShellMind Vision"
+description = "Core domain types, HiDPI coordinate algebra, @eN ref registry, UI diff, safety policy, and caching for ShellMind Pilot"
 
 [lints]
 workspace = true

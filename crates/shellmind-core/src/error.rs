@@ -51,7 +51,7 @@ pub struct ErrorPayload {
     pub state: Option<ActionState>,
 }
 
-/// Core error type for ShellMind Vision.
+/// Core error type for ShellMind Pilot.
 #[derive(Debug, Error)]
 pub enum VisionError {
     #[error("accessibility permission denied: {message}")]

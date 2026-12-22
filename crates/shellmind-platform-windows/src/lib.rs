@@ -118,7 +118,7 @@ mod backend {
                 std::time::Duration::from_millis(opts.deadline_ms.clamp(500, 30_000) + 1500);
             let (tx, rx) = tokio::sync::oneshot::channel();
             std::thread::Builder::new()
-                .name("smv-uia-walk".into())
+                .name("smp-uia-walk".into())
                 .spawn(move || {
                     let _ = tx.send(uia::walk_uia_tree(wid.as_deref(), &opts));
                 })
@@ -143,7 +143,7 @@ mod backend {
             let handle_id = handle.handle_id.clone();
             let (tx, rx) = tokio::sync::oneshot::channel();
             std::thread::Builder::new()
-                .name("smv-uia-invoke".into())
+                .name("smp-uia-invoke".into())
                 .spawn(move || {
                     let _ = tx.send(uia::invoke_uia_node(&h, &fp, action));
                 })

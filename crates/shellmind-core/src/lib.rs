@@ -1,6 +1,6 @@
 //! Core domain types, HiDPI coordinate algebra, `@eN` element reference registry,
 //! UI delta diffing, RAII input-release guard, safety policies, and bounded caching
-//! for ShellMind Vision.
+//! for ShellMind Pilot.
 
 pub mod audit;
 pub mod cache;

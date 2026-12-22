@@ -92,7 +92,7 @@ fn multi_word_find_text_computes_exact_union_bbox_and_center() {
 
 #[tokio::test]
 async fn script_aware_ocr_router_bypasses_english_native_for_bengali() {
-    let base = std::env::temp_dir().join(format!("smv-ocr-{}", std::process::id()));
+    let base = std::env::temp_dir().join(format!("smp-ocr-{}", std::process::id()));
     let paths = AppPaths::from_root(&base);
     let router = OcrRouter::new(paths);
     let backend = MockPlatformBackend::new();

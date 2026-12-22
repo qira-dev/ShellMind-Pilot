@@ -155,7 +155,7 @@ impl OnnxPpOcrEngine {
         let runtime_path =
             find_onnx_runtime_dylib(&self.paths.onnx_runtime_dir()).ok_or_else(|| {
                 VisionError::OcrEngineFailed(format!(
-                    "ONNX Runtime shared library not found in '{}' (or ORT_DYLIB_PATH); install via `shellmind-vision engine install`",
+                    "ONNX Runtime shared library not found in '{}' (or ORT_DYLIB_PATH); install via `smp engine install`",
                     self.paths.onnx_runtime_dir().display()
                 ))
             })?;
@@ -166,7 +166,7 @@ impl OnnxPpOcrEngine {
 
         if !det_path.is_file() || !rec_path.is_file() || !keys_path.is_file() {
             return Err(VisionError::OcrEngineFailed(format!(
-                "ONNX PP-OCR models incomplete in '{}' (require det.onnx, rec.onnx, keys.txt); install via `shellmind-vision engine install`",
+                "ONNX PP-OCR models incomplete in '{}' (require det.onnx, rec.onnx, keys.txt); install via `smp engine install`",
                 model_dir.display()
             )));
         }
@@ -183,7 +183,7 @@ impl OnnxPpOcrEngine {
                             runtime_path.display()
                         ))
                     })?
-                    .with_name("shellmind-vision-ocr")
+                    .with_name("smp-ocr")
                     .build()
                     .map_err(|e| {
                         VisionError::OcrEngineFailed(format!(

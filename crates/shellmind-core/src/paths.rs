@@ -10,7 +10,7 @@ use crate::error::{Result, VisionError};
 
 static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
 
-/// OS-standard directory layout for ShellMind Vision.
+/// OS-standard directory layout for ShellMind Pilot.
 /// Never writes runtime files, logs, locks, or caches inside the source repository.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AppPaths {
@@ -24,10 +24,10 @@ pub struct AppPaths {
 impl AppPaths {
     /// Resolves OS-standard paths:
     /// - Linux: `$XDG_RUNTIME_DIR`, `$XDG_STATE_HOME`, `$XDG_CACHE_HOME`, `$XDG_CONFIG_HOME`
-    /// - Windows: `%LOCALAPPDATA%\ShellMindVision\{runtime,state,logs,cache,config}`
-    /// - macOS: `~/Library/{Application Support,Caches,Logs}/ShellMindVision`
+    /// - Windows: `%LOCALAPPDATA%\ShellMindPilot\{runtime,state,logs,cache,config}`
+    /// - macOS: `~/Library/{Application Support,Caches,Logs}/ShellMindPilot`
     pub fn resolve() -> Result<Self> {
-        let dirs = ProjectDirs::from("com", "ShellMind", "ShellMindVision").ok_or_else(|| {
+        let dirs = ProjectDirs::from("com", "ShellMind", "ShellMindPilot").ok_or_else(|| {
             VisionError::Internal("unable to resolve OS standard application directories".into())
         })?;
 
@@ -56,7 +56,7 @@ impl AppPaths {
                     base.home_dir()
                         .join("Library")
                         .join("Logs")
-                        .join("ShellMindVision")
+                        .join("ShellMindPilot")
                 },
             );
             (runtime, state, logs)
@@ -202,7 +202,7 @@ mod tests {
 
     #[test]
     fn from_root_creates_expected_layout() {
-        let base = std::env::temp_dir().join(format!("smv-paths-{}", uuid::Uuid::new_v4()));
+        let base = std::env::temp_dir().join(format!("smp-paths-{}", uuid::Uuid::new_v4()));
         let paths = AppPaths::from_root(&base);
         paths.ensure_dirs().unwrap();
         assert!(paths.runtime_dir.is_dir());

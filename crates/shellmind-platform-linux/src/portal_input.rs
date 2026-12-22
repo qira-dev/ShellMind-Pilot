@@ -494,8 +494,8 @@ async fn open_remote_desktop_session(session: &LinuxSession) -> Result<ActivePor
     let sender_token = unique.trim_start_matches(':').replace('.', "_");
 
     // 1. CreateSession
-    let tok1 = format!("smv_rd_create_{}", Uuid::new_v4().simple());
-    let sess_tok = format!("smv_rd_sess_{}", Uuid::new_v4().simple());
+    let tok1 = format!("smp_rd_create_{}", Uuid::new_v4().simple());
+    let sess_tok = format!("smp_rd_sess_{}", Uuid::new_v4().simple());
     let req1 = format!("/org/freedesktop/portal/desktop/request/{sender_token}/{tok1}");
     let mut opts1: HashMap<&str, Value<'_>> = HashMap::new();
     opts1.insert("handle_token", Value::from(tok1.as_str()));
@@ -525,7 +525,7 @@ async fn open_remote_desktop_session(session: &LinuxSession) -> Result<ActivePor
         .map_err(|e| VisionError::Internal(format!("invalid session_handle path: {e}")))?;
 
     // 2. SelectDevices (keyboard=1 | pointer=2 => 3, persist_mode=2)
-    let tok2 = format!("smv_rd_dev_{}", Uuid::new_v4().simple());
+    let tok2 = format!("smp_rd_dev_{}", Uuid::new_v4().simple());
     let req2 = format!("/org/freedesktop/portal/desktop/request/{sender_token}/{tok2}");
     let existing_restore = load_restore_token();
     let mut opts2: HashMap<&str, Value<'_>> = HashMap::new();
@@ -553,7 +553,7 @@ async fn open_remote_desktop_session(session: &LinuxSession) -> Result<ActivePor
 
     // 3. Request all monitor streams via ScreenCast.SelectSources (`multiple: true`) so
     //    NotifyPointerMotionAbsolute receives valid per-stream node_ids and local coordinates.
-    let tok_sc = format!("smv_sc_src_{}", Uuid::new_v4().simple());
+    let tok_sc = format!("smp_sc_src_{}", Uuid::new_v4().simple());
     let req_sc = format!("/org/freedesktop/portal/desktop/request/{sender_token}/{tok_sc}");
     let mut opts_sc: HashMap<&str, Value<'_>> = HashMap::new();
     opts_sc.insert("handle_token", Value::from(tok_sc.as_str()));
@@ -576,7 +576,7 @@ async fn open_remote_desktop_session(session: &LinuxSession) -> Result<ActivePor
     .await;
 
     // 4. Start
-    let tok3 = format!("smv_rd_start_{}", Uuid::new_v4().simple());
+    let tok3 = format!("smp_rd_start_{}", Uuid::new_v4().simple());
     let req3 = format!("/org/freedesktop/portal/desktop/request/{sender_token}/{tok3}");
     let mut opts3: HashMap<&str, Value<'_>> = HashMap::new();
     opts3.insert("handle_token", Value::from(tok3.as_str()));

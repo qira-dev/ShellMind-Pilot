@@ -302,7 +302,7 @@ mod tests {
     #[test]
     fn tessdata_prefix_guard_rejects_partial_directory() {
         let dir = std::env::temp_dir().join(format!(
-            "smv-tess-guard-{}",
+            "smp-tess-guard-{}",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
