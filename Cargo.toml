@@ -137,7 +137,7 @@ windows = { version = "0.58", features = [
 ] }
 
 # macOS Native Backend
-core-graphics = "0.24"
+core-graphics = "0.25"
 core-foundation = "0.10"
 accessibility-sys = "0.1"
 objc2 = "0.6"
