@@ -3,7 +3,6 @@ name: CI
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   pull_request:
     branches: [main]
 
@@ -53,7 +52,7 @@ jobs:
             target: x86_64-pc-windows-msvc
             extra_target: aarch64-pc-windows-msvc
           - name: macOS arm64 (+ x86_64 check)
-            os: macos-latest
+            os: macos-15
             target: aarch64-apple-darwin
             extra_target: x86_64-apple-darwin
     runs-on: ${{ matrix.os }}
