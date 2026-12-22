@@ -9,6 +9,12 @@ use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 
+pub mod text_layout;
+pub use text_layout::{
+    ScriptProfile, ShapedLabelSpec, TextDirection, detect_direction, detect_script_profile,
+    recommended_font_fallbacks,
+};
+
 /// Crate identifier used during startup diagnostics and audit tagging.
 pub const CRATE_NAME: &str = "smp-ui";
 

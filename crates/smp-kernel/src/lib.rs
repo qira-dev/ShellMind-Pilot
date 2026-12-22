@@ -21,6 +21,12 @@ use smp_kill::KillSwitch;
 use smp_policy::{PolicyDecision, PolicyEngine, redact_secrets};
 use thiserror::Error;
 
+pub mod ocr_bench;
+pub use ocr_bench::{
+    OcrBenchmarkReport, OcrBenchmarkSample, OcrEngineId, character_error_rate, rank_ocr_engines,
+    score_engine_samples, word_error_rate,
+};
+
 /// Crate identifier used during startup diagnostics and audit tagging.
 pub const CRATE_NAME: &str = "smp-kernel";
 
