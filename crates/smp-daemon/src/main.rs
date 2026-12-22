@@ -10,9 +10,10 @@ use std::sync::Arc;
 
 use smp_db::{NewAuditEvent, PilotDb, SingleInstanceLock, SmpPaths};
 use smp_policy::redact_secrets;
-use smp_proto::{Envelope, FrameKind, IpcErrorCode, PROTOCOL_VERSION, SessionToken};
-#[cfg(unix)]
-use smp_proto::{IPC_IO_TIMEOUT, read_frame, write_frame};
+use smp_proto::{
+    Envelope, FrameKind, IPC_IO_TIMEOUT, IpcErrorCode, PROTOCOL_VERSION, SessionToken, read_frame,
+    write_frame,
+};
 
 /// Shared daemon state handed to IPC connection handlers.
 #[derive(Debug)]
@@ -262,6 +263,67 @@ fn format_windows_pipe_name(user_id: &str) -> Result<String, String> {
     Ok(format!(r"\\.\pipe\shellmind-pilot-{trimmed}"))
 }
 
+/// Runs the local-only Windows Named Pipe listener (`first_pipe_instance`,
+/// `reject_remote_clients`, constant-time `SessionToken` handshake, `#![forbid(unsafe_code)]`).
+#[cfg(windows)]
+async fn serve_windows_named_pipe(state: Arc<DaemonState>) -> Result<(), String> {
+    use tokio::net::windows::named_pipe::ServerOptions;
+
+    let raw_user = std::env::var("USERNAME").unwrap_or_else(|_| "default".to_owned());
+    let sanitized_user: String = raw_user
+        .bytes()
+        .map(|b| {
+            if b.is_ascii_alphanumeric() || b == b'-' || b == b'_' {
+                char::from(b)
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    let pipe_name = format_windows_pipe_name(&sanitized_user)?;
+
+    let mut server = ServerOptions::new()
+        .first_pipe_instance(true)
+        .reject_remote_clients(true)
+        .create(&pipe_name)
+        .map_err(|err| format!("failed to create named pipe {pipe_name}: {err}"))?;
+
+    loop {
+        tokio::select! {
+            _ = tokio::signal::ctrl_c() => {
+                break;
+            }
+            conn = server.connect() => {
+                if conn.is_err() {
+                    continue;
+                }
+                let mut client = server;
+                server = ServerOptions::new()
+                    .reject_remote_clients(true)
+                    .create(&pipe_name)
+                    .map_err(|err| format!("failed to recreate named pipe {pipe_name}: {err}"))?;
+
+                let st = Arc::clone(&state);
+                let mut authenticated = false;
+                loop {
+                    let Ok(frame) = read_frame(&mut client, IPC_IO_TIMEOUT).await else {
+                        break;
+                    };
+                    let (reply, should_exit) = handle_envelope(&st, &frame, &mut authenticated);
+                    if write_frame(&mut client, &reply, IPC_IO_TIMEOUT).await.is_err() {
+                        break;
+                    }
+                    if should_exit {
+                        return Ok(());
+                    }
+                }
+            }
+        }
+    }
+
+    Ok(())
+}
+
 #[tokio::main]
 async fn main() {
     let args: Vec<String> = std::env::args().collect();
@@ -337,10 +399,16 @@ async fn main() {
         std::process::exit(1);
     }
 
-    #[cfg(not(unix))]
+    #[cfg(windows)]
+    if let Err(err) = serve_windows_named_pipe(state).await {
+        eprintln!("smp-daemon Windows Named Pipe error: {err}");
+        std::process::exit(1);
+    }
+
+    #[cfg(not(any(unix, windows)))]
     {
         let _ = state;
-        eprintln!("smp-daemon Named Pipe listener is pending M5 Windows wiring");
+        eprintln!("smp-daemon IPC listener is not supported on this target OS");
     }
 }
 
