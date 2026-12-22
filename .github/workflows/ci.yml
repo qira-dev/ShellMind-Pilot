@@ -31,7 +31,7 @@ jobs:
           command: check advisories bans licenses sources
       - name: Generate Cargo metadata SBOM snapshot (Q182)
         run: cargo metadata --locked --format-version=1 > sbom-cargo-metadata.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: smp-sbom-metadata
           path: sbom-cargo-metadata.json
