@@ -139,7 +139,7 @@ windows = { version = "0.58", features = [
 # macOS Native Backend
 core-graphics = "0.24"
 core-foundation = "0.10"
-accessibility-sys = "0.1"
+accessibility-sys = "0.2"
 objc2 = "0.6"
 block2 = "0.6"
 objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSData", "NSDictionary", "NSEnumerator", "NSError", "NSObject", "NSProcessInfo", "NSRange", "NSString"] }
