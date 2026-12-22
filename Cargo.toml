@@ -70,7 +70,7 @@ smp-grammar = { version = "2.0.2", path = "crates/smp-grammar" }
 
 # ShellMind Pilot M1 core dependencies
 getrandom = "0.4"
-rusqlite = { version = "0.41", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 
 # Async & Runtime (aligned with reference_vision/Cargo.toml)
 tokio = { version = "1.44", features = ["rt-multi-thread", "macros", "sync", "time", "io-std", "io-util", "net", "signal", "process", "fs"] }
