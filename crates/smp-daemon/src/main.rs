@@ -249,7 +249,7 @@ async fn serve_unix(paths: &SmpPaths, state: Arc<DaemonState>) -> Result<(), Str
 }
 
 /// Builds and validates a Windows owner-only Named Pipe endpoint (`\\.\pipe\shellmind-pilot-<id>`).
-#[cfg_attr(unix, allow(dead_code))]
+#[allow(dead_code)]
 fn format_windows_pipe_name(user_id: &str) -> Result<String, String> {
     let trimmed = user_id.trim();
     if trimmed.is_empty()
