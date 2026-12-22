@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
 members = [
-    # Immutable vendored ShellMind-Vision v4.0.0 crates (in-process, zero MCP overhead)
+    # Core perception & cross-OS platform crates (in-process, zero MCP overhead)
     "crates/shellmind-core",
     "crates/shellmind-platform",
     "crates/shellmind-platform-linux",
@@ -29,9 +29,11 @@ edition = "2024"
 rust-version = "1.92"
 license = "MIT"
 authors = ["ShellMind Contributors"]
+description = "Standalone pure-Rust desktop automation and AI agent runtime with fail-closed security, OS keyring BYOP, SHA-256 audit ledger, and monotonic Esc×2 kill-switch."
+homepage = "https://github.com/qira-dev/ShellMind-Pilot"
 repository = "https://github.com/qira-dev/ShellMind-Pilot"
 documentation = "https://github.com/qira-dev/ShellMind-Pilot/tree/main/docs"
-keywords = ["desktop-agent", "automation", "accessibility", "computer-vision", "pure-rust"]
+keywords = ["desktop-automation", "ai-agent", "mcp", "ocr", "voice-assistant"]
 categories = ["computer-vision", "accessibility", "command-line-utilities", "gui"]
 
 [workspace.lints.rust]

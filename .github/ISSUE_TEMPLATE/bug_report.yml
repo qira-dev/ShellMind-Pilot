@@ -1,0 +1,45 @@
+name: Bug Report
+description: Report a reproducible bug or regression in ShellMind Pilot
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: ShellMind Pilot Version
+      placeholder: "smp 2.0.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Linux (X11)
+        - Linux (Wayland)
+        - Windows
+        - macOS (arm64)
+        - macOS (x86_64)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the expected vs. actual behavior clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run '...'
+        2. Trigger '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted Diagnostics (Optional)
+      description: Output from `smp doctor` (never paste API keys or secrets).

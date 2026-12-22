@@ -1,0 +1,25 @@
+name: Feature Request
+description: Propose an improvement or capability for ShellMind Pilot
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What limitation or use case does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired behavior, crate scope, and safety invariants.
+    validations:
+      required: true
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Invariant Alignment
+      options:
+        - label: Preserves pure-Rust default build and `#![forbid(unsafe_code)]` on `smp-*` crates
+        - label: Introduces no plaintext secrets or telemetry
