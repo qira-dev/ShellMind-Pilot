@@ -16,6 +16,12 @@ use thiserror::Error;
 use tokio::io::AsyncReadExt;
 use tokio::process::Command;
 
+pub mod registry;
+pub use registry::{
+    ApiFormat, CustomModelSpec, CustomProvider, ModelCapabilities, ModelInputTypes,
+    ProviderRegistry, parse_provider_models_response,
+};
+
 /// Crate identifier used during startup diagnostics and audit tagging.
 pub const CRATE_NAME: &str = "smp-brain";
 
@@ -55,6 +61,10 @@ pub enum BrainError {
     RemoteStatus { status: u16, body: String },
     #[error("provider process exited with status {code}: {stderr}")]
     ProcessFailed { code: i32, stderr: String },
+    #[error("invalid provider or model configuration: {0}")]
+    InvalidConfig(String),
+    #[error("invalid provider response: {0}")]
+    InvalidResponse(String),
 }
 
 /// Supported vendor-agnostic brain backends.
