@@ -112,7 +112,7 @@ Every critical safety, timing, audio, vision, and budget invariant in ShellMind 
 ### 1. SHA-256 Hash-Chained Audit Integrity (`smp-db`)
 Each audit row $i$ binds its metadata, UTC timestamp, monotonic offset, and the previous digest $H_{i-1}$ (with genesis seed $H_0 = \text{0}^{64}$):
 
-$$H_i = \operatorname{SHA256}\!\left(H_{i-1} \;\|\; \text{seq}_i \;\|\; \text{offset\_ms}_i \;\|\; \text{ts\_utc}_i \;\|\; \text{kind}_i \;\|\; \text{actor}_i \;\|\; \text{target}_i \;\|\; \text{outcome}_i \;\|\; \text{detail}_i\right)$$
+$$H_i = \mathrm{SHA256}\!\left(H_{i-1} \;\|\; \text{seq}_i \;\|\; \text{offset\_ms}_i \;\|\; \text{ts\_utc}_i \;\|\; \text{kind}_i \;\|\; \text{actor}_i \;\|\; \text{target}_i \;\|\; \text{outcome}_i \;\|\; \text{detail}_i\right)$$
 
 Any tampering, deletion, reordering, or clock rollback breaks verification in `verify_audit_chain()` in $O(N)$ time.
 
@@ -129,14 +129,14 @@ $$\text{Approve}(t) = \begin{cases} \text{IgnoredDebounce} & \text{if } (t - t_{
 ### 4. Allocation-Free RMS Voice Activity Detection (`smp-voice`)
 For a normalized mono PCM frame $x = (x_1, \dots, x_n)$ with threshold $\tau = 0.05$:
 
-$$\operatorname{RMS}(x) = \sqrt{\frac{1}{n}\sum_{k=1}^{n} x_k^2}, \qquad \text{is\_speech}(x) \iff \operatorname{RMS}(x) \ge \tau$$
+$$\mathrm{RMS}(x) = \sqrt{\frac{1}{n}\sum_{k=1}^{n} x_k^2}, \qquad \text{is\_speech}(x) \iff \mathrm{RMS}(x) \ge \tau$$
 
 Buffered capture is hard-capped at $N_{\max} = 16\,000 \times 30 = 480\,000$ samples and zeroed on idle/release (`clear()`).
 
 ### 5. Unicode-Scalar Levenshtein OCR Scoring (`smp-kernel`, `Q037`)
 Evaluates Bengali conjuncts, matras, Arabic RTL text, and Latin strings identically using Unicode scalar edit distance $d(\cdot,\cdot)$:
 
-$$\operatorname{CER}(y, \hat{y}) = \frac{d_{\text{char}}(y, \hat{y})}{\max(1, |y|_{\text{char}})}, \qquad \operatorname{WER}(y, \hat{y}) = \frac{d_{\text{word}}(y, \hat{y})}{\max(1, |y|_{\text{word}})}$$
+$$\mathrm{CER}(y, \hat{y}) = \frac{d_{\text{char}}(y, \hat{y})}{\max(1, |y|_{\text{char}})}, \qquad \mathrm{WER}(y, \hat{y}) = \frac{d_{\text{word}}(y, \hat{y})}{\max(1, |y|_{\text{word}})}$$
 
 ### 6. Atomic Task Token Budget Invariant (`smp-brain`)
 Every LLM call checks and reserves usage atomically before execution:
@@ -146,7 +146,7 @@ $$U_{\text{used}} + \Delta U \le U_{\max} \quad (\text{default } U_{\max} = 8\,1
 ### 7. Cross-OS HiDPI Coordinate Transform (`shellmind-core`)
 Logical coordinates $(x_l, y_l)$ map safely across monitor origin $(o_x, o_y)$ and DPI scale factor $s > 0$:
 
-$$(x_p, y_p) = \left(\operatorname{round}(x_l \cdot s) + o_x,\; \operatorname{round}(y_l \cdot s) + o_y\right)$$
+$$(x_p, y_p) = \left(\mathrm{round}(x_l \cdot s) + o_x,\; \mathrm{round}(y_l \cdot s) + o_y\right)$$
 
 ## Vendor-Agnostic Provider & Smart Model Registry
 
