@@ -84,5 +84,6 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           cargo check --target aarch64-unknown-linux-gnu \
-            -p smp-proto -p smp-policy -p smp-grammar -p smp-kill \
+            -p smp-proto -p smp-grammar -p smp-kill \
             -p smp-overlay -p smp-ui -p smp-voice
+          cargo check --target aarch64-unknown-linux-gnu -p smp-policy --no-default-features

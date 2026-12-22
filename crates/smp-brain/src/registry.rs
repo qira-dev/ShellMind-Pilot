@@ -453,6 +453,31 @@ impl CustomProvider {
     pub fn endpoint_for_model(&self, model_id: &str) -> Result<String, BrainError> {
         self.api_format.build_url(&self.base_url, model_id)
     }
+
+    /// Resolves `api_key_ref` from the provided [`smp_policy::SecretStore`] (OS keyring),
+    /// falling back to the environment variable named by `api_key_ref` if missing.
+    /// Returns `Ok(None)` when no key reference is configured (e.g. local servers).
+    pub fn resolve_api_key(
+        &self,
+        store: &dyn smp_policy::SecretStore,
+    ) -> Result<Option<String>, BrainError> {
+        let Some(key_ref) = self.api_key_ref.as_deref().map(str::trim) else {
+            return Ok(None);
+        };
+        if key_ref.is_empty() {
+            return Ok(None);
+        }
+        match store.get(key_ref) {
+            Ok(secret) => Ok(Some(secret)),
+            Err(
+                smp_policy::SecretStoreError::NotFound(_)
+                | smp_policy::SecretStoreError::Unavailable,
+            ) => Ok(std::env::var(key_ref).ok().filter(|v| !v.is_empty())),
+            Err(err) => Err(BrainError::InvalidConfig(format!(
+                "keyring error while reading '{key_ref}': {err}"
+            ))),
+        }
+    }
 }
 
 /// Persistent collection of custom providers and their models.
@@ -701,6 +726,36 @@ mod tests {
         let serialized = reg.to_toml().expect("serialize");
         let parsed = ProviderRegistry::from_toml(&serialized).expect("parse");
         assert_eq!(parsed, reg);
+    }
+
+    #[test]
+    fn custom_provider_resolves_api_key_from_secret_store() {
+        use smp_policy::{MemorySecretStore, SecretStore};
+
+        let store = MemorySecretStore::default();
+        store
+            .set("smp/provider/my-key", "super-secret-value")
+            .expect("store key");
+
+        let provider = CustomProvider {
+            id: "byok".to_owned(),
+            name: "BYOK".to_owned(),
+            enabled: true,
+            base_url: "https://api.example.com/v1".to_owned(),
+            api_format: ApiFormat::AnthropicMessages,
+            api_key_ref: Some("smp/provider/my-key".to_owned()),
+            models: Vec::new(),
+        };
+        assert_eq!(
+            provider.resolve_api_key(&store).expect("resolve"),
+            Some("super-secret-value".to_owned())
+        );
+
+        let local = CustomProvider {
+            api_key_ref: None,
+            ..provider
+        };
+        assert_eq!(local.resolve_api_key(&store).expect("local"), None);
     }
 
     #[test]

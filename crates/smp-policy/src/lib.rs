@@ -51,6 +51,11 @@ pub enum PolicyDecision {
     Deny { reason: String },
 }
 
+#[cfg(feature = "os-keyring")]
+pub mod keyring_store;
+#[cfg(feature = "os-keyring")]
+pub use keyring_store::{DEFAULT_KEYRING_SERVICE, PlatformKeyringStore};
+
 /// Errors produced by secret storage backends.
 #[derive(Debug, Error)]
 pub enum SecretStoreError {
@@ -58,6 +63,8 @@ pub enum SecretStoreError {
     Unavailable,
     #[error("secret not found for key: {0}")]
     NotFound(String),
+    #[error("OS keyring backend error: {0}")]
+    Backend(String),
 }
 
 /// Abstraction over OS keyring / secret storage (never plaintext SQLite or config files).
