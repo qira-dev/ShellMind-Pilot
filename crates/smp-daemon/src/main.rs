@@ -248,6 +248,20 @@ async fn serve_unix(paths: &SmpPaths, state: Arc<DaemonState>) -> Result<(), Str
     Ok(())
 }
 
+/// Builds and validates a Windows owner-only Named Pipe endpoint (`\\.\pipe\shellmind-pilot-<id>`).
+#[cfg_attr(unix, allow(dead_code))]
+fn format_windows_pipe_name(user_id: &str) -> Result<String, String> {
+    let trimmed = user_id.trim();
+    if trimmed.is_empty()
+        || !trimmed
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+    {
+        return Err("invalid user identifier for Windows Named Pipe".to_owned());
+    }
+    Ok(format!(r"\\.\pipe\shellmind-pilot-{trimmed}"))
+}
+
 #[tokio::main]
 async fn main() {
     let args: Vec<String> = std::env::args().collect();
@@ -376,5 +390,15 @@ mod tests {
         let (verify_resp, _) = handle_envelope(&state, &verify_req, &mut authed);
         assert_eq!(verify_resp.kind, FrameKind::Response);
         assert_eq!(verify_resp.payload["report"]["chain_ok"], true);
+    }
+
+    #[test]
+    fn windows_pipe_name_rejects_traversal_and_accepts_sid() {
+        assert_eq!(
+            format_windows_pipe_name("S-1-5-21-1001").expect("valid sid"),
+            r"\\.\pipe\shellmind-pilot-S-1-5-21-1001"
+        );
+        assert!(format_windows_pipe_name("").is_err());
+        assert!(format_windows_pipe_name(r"foo\bar").is_err());
     }
 }

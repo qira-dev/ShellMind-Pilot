@@ -368,4 +368,19 @@ mod tests {
             PolicyDecision::Allow
         );
     }
+
+    #[test]
+    fn keyring_backend_matches_target_os() {
+        let backend = select_platform_keyring_backend();
+        #[cfg(target_os = "linux")]
+        assert_eq!(backend, KeyringBackend::SecretServiceDbus);
+        #[cfg(target_os = "windows")]
+        assert_eq!(backend, KeyringBackend::WindowsCredentialManager);
+        #[cfg(target_os = "macos")]
+        assert_eq!(backend, KeyringBackend::MacOsKeychain);
+        assert!(matches!(
+            UnavailableKeyringStore.get("any"),
+            Err(SecretStoreError::Unavailable)
+        ));
+    }
 }

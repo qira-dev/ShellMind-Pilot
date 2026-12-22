@@ -22,6 +22,7 @@ fn build_doctor_bundle() -> String {
         "version": env!("CARGO_PKG_VERSION"),
         "protocol_version": smp_proto::PROTOCOL_VERSION,
         "isolated_paths": paths.is_some(),
+        "keyring_backend": smp_policy::select_platform_keyring_backend(),
         "kill_switch_backend": kill_backend,
         "renderer_default": smp_ui::select_renderer(true, false),
         "overlay_crate": smp_overlay::CRATE_NAME,
