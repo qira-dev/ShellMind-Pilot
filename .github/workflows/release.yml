@@ -59,7 +59,7 @@ jobs:
             artifact: shellmind-pilot-linux-x86_64.tar.gz
             ext: ""
           - target: aarch64-apple-darwin
-            os: macos-15
+            os: macos-15-intel
             artifact: shellmind-pilot-macos-arm64.tar.gz
             ext: ""
           - target: x86_64-pc-windows-msvc
